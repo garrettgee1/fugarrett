@@ -15,7 +15,6 @@
   p { margin:0 0 1rem; max-width:60ch; }
   footer { margin-top:2.5rem; padding-top:1.25rem; border-top:1px solid #35505c; }
   footer p { font-size:.9rem; color:#b4c3ca; margin:0; }
-  button { font:inherit; font-weight:600; padding:.6em 1.2em; margin-bottom:1.5rem; border:0; border-radius:6px; background:#ffad85; color:#142730; cursor:pointer; }
   a { color:#ffad85; text-underline-offset:.18em; }
   :focus-visible { outline:3px solid #ffad85; outline-offset:4px; }
 </style>
@@ -25,7 +24,6 @@
   <h1>Fuck you Garrett.</h1>
 
   <div class="video" id="video"></div>
-  <button id="sound" type="button">Play with sound</button>
 
   <p>My name is Garrett, same as the character getting yelled at. Every time I watch this scene, it feels like the chef is talking directly to me, so I gave it its own page.</p>
   <p>It's from <cite>The Bear</cite>. A plate gets a smudge on it, the chef loses his mind, and Garrett takes the heat. What gets me is how fast he agrees with the chef.</p>
@@ -43,8 +41,8 @@
   const END = 0;         // end time in seconds (0 = play to the end)
   // -------------------------------------------
 
-  // Browsers only allow autoplay when muted, hence the "Play with sound" button.
-  const q = new URLSearchParams({ start: START, rel: 0, autoplay: 1, mute: 1, playsinline: 1, enablejsapi: 1 });
+  // Autoplays with sound where the browser allows it; otherwise visitors press play.
+  const q = new URLSearchParams({ start: START, rel: 0, autoplay: 1, playsinline: 1 });
   if (END) q.set("end", END);
   const f = document.createElement("iframe");
   f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(VIDEO_ID)}?${q}`;
@@ -53,14 +51,6 @@
   f.allowFullscreen = true;
   f.referrerPolicy = "strict-origin-when-cross-origin";
   document.getElementById("video").append(f);
-
-  document.getElementById("sound").addEventListener("click", () => {
-    const send = (func, args = []) =>
-      f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
-    send("unMute");
-    send("seekTo", [START, true]);
-    send("playVideo");
-  });
 </script>
 </body>
 </html>

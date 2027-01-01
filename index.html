@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuck You Garrett</title>
+<meta name="description" content="My name is Garrett. It feels like this scene is talking directly to me.">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:#142730; color:#e9eff1; font:1.2rem/1.6 "Segoe UI","Helvetica Neue",Arial,sans-serif; }
+  main { width:min(860px,100% - 2.5rem); margin-inline:auto; padding-block:clamp(2rem,6vh,4rem) 3rem; }
+  h1 { font-size:clamp(2.6rem,9vw,5.5rem); line-height:1; letter-spacing:-.035em; margin:0 0 2rem; text-wrap:balance; }
+  .video { aspect-ratio:16/9; background:#0b171d; margin-bottom:2rem; }
+  .video iframe { display:block; width:100%; height:100%; border:0; }
+  p { margin:0 0 1rem; max-width:60ch; }
+  footer { margin-top:2.5rem; padding-top:1.25rem; border-top:1px solid #35505c; }
+  footer p { font-size:.9rem; color:#b4c3ca; margin:0; }
+  a { color:#ffad85; text-underline-offset:.18em; }
+  :focus-visible { outline:3px solid #ffad85; outline-offset:4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fuck you Garrett.</h1>
+
+  <div class="video" id="video"></div>
+
+  <p>My name is Garrett, same as the character getting yelled at. Every time I watch this scene, it feels like the chef is talking directly to me, so I gave it its own page.</p>
+  <p>It's from <cite>The Bear</cite>. A plate gets a smudge on it, the chef loses his mind, and Garrett takes the heat. What gets me is how fast he agrees with the chef.</p>
+  <p>Then Richie turns and looks right at him with a face that just says "what the fuck?" Good old Richie. At least somebody's on my side.</p>
+
+  <footer>
+    <p>Clip from <cite>The Bear</cite>, season 2, episode 7, "Forks" (FX, 2023), with Andrew Lopez as the other Garrett. Fan page, not affiliated with FX or Hulu.</p>
+  </footer>
+</main>
+
+<script>
+  // ---- YOUR CLIP: edit these three lines ----
+  const VIDEO_ID = "qyTfZTaCGjE"; // the part after "v=" in the YouTube link
+  const START = 0;      // start time in whole seconds
+  const END = 0;         // end time in seconds (0 = play to the end)
+  // -------------------------------------------
+
+  const q = new URLSearchParams({ start: START, rel: 0 });
+  if (END) q.set("end", END);
+  const f = document.createElement("iframe");
+  f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(VIDEO_ID)}?${q}`;
+  f.title = "Clip from The Bear, season 2, episode 7";
+  f.allow = "encrypted-media; picture-in-picture; fullscreen";
+  f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  document.getElementById("video").append(f);
+</script>
+</body>
+</html>
